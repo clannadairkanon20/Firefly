@@ -5,7 +5,7 @@ export const announcementConfig: AnnouncementConfig = {
 	title: "公告",
 
 	// 公告内容
-	content: "欢迎来到我的博客！这是一则示例公告。",
+	content: "梦之都已连接。点开左下角的信封，收一封从旧时光寄来的信。",
 
 	// 是否允许用户关闭公告
 	closable: true,

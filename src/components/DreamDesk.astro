@@ -1,0 +1,89 @@
+<aside id="dream-desk" aria-label="梦之都桌面">
+  <details>
+    <summary><span>✉　梦境收件箱</span><b aria-hidden="true"></b></summary>
+    <div class="mail">
+      <small>INBOX / 2000　·　<time></time></small>
+      <p aria-live="polite">你有一封来自八月三十二日的信。</p>
+      <button type="button">下一封 ▸</button>
+    </div>
+  </details>
+</aside>
+<script>
+  const desk = document.querySelector<HTMLDetailsElement>('#dream-desk details')!;
+  const letters = [
+    '你有一封来自八月三十二日的信。',
+    '七号柜的钥匙，在你去年夏天穿的那条短裤里。',
+    '请把磁带翻到 B 面。晚饭还要等四十七秒。',
+    '楼下卖冰棍的来了。带两枚硬币，记得关门。',
+    '关机前，请把今天的云存到软盘里。'
+  ];
+  let current = 0;
+  desk.querySelector('button')!.onclick = () => {
+    current = (current + 1) % letters.length;
+    desk.querySelector('p')!.textContent = letters[current];
+  };
+  function tick() {
+    if (desk.open) desk.querySelector('time')!.textContent =
+      new Date().toTimeString().slice(0, 8);
+  }
+  desk.ontoggle = tick;
+  setInterval(tick, 1000);
+  desk.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      desk.open = false;
+      desk.querySelector('summary')!.focus();
+    }
+  });
+</script>
+<style is:global>
+  body {
+    background-image:radial-gradient(#649ad53b 1px, transparent 1px);
+    background-size:12px 12px;
+  }
+  html:not(.dark) .card-base:not(.floating-btn) {
+    border-radius:10px;
+    box-shadow:inset 0 0 0 1px white, 2px 3px 0 #8abde04d;
+  }
+  #banner-overlay-container .banner-title {
+    text-shadow: 2px 3px #2859a7, 0 0 14px #a7edff;
+  }
+  #banner-overlay-container .banner-title:before {
+    content:"✦  DREAM.EXE   /   2000  ✦";
+    display:block;
+    font:bold 13px/1.5 Consolas,monospace;
+    letter-spacing:3px;
+    margin-bottom:10px;
+  }
+  .banner-home-text-overlay:before,.banner-home-text-overlay:after{
+    content:"";position:absolute;left:14%;top:40%;width:5px;height:5px;background:#fff;
+    box-shadow:0 -5px white,0 -10px white,0 5px white,0 10px white,5px 0 white,-5px 0 white,32px -24px #fffcb6,-28px 33px white;
+  }
+  .banner-home-text-overlay:after{left:auto;right:15%;top:56%}
+  #dream-desk {
+    position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:46;
+    font:14px/1.6 "Microsoft YaHei",sans-serif;color:#16396e;
+    border:2px outset #edfaff;background:#d9eeff;padding:2px;box-shadow:3px 3px #183e753d;
+  }
+  #dream-desk summary {
+    display:flex;align-items:center;justify-content:space-between;cursor:pointer;
+    background:linear-gradient(105deg,#1648ae,#428aec 72%,#66beeb);color:white;
+    padding:4px 6px;gap:12px;font-weight:bold;
+  }
+  #dream-desk summary::-webkit-details-marker{display:none}
+  #dream-desk b,#dream-desk button{background:#e8f5ff;color:#153270;border:2px outset white}
+  #dream-desk b{font: bold 16px/15px monospace;width:19px;text-align:center}
+  #dream-desk b:before{content:'+'}
+  #dream-desk [open] b:before{content:'−'}
+  #dream-desk .mail{width:min(238px,80vw);padding:12px}
+  #dream-desk small{font:12px monospace}
+  #dream-desk p{margin:8px 0;padding:8px;background:#fffeef;border:2px inset white}
+  #dream-desk button{cursor:pointer;padding:2px 10px;display:block;margin-left:auto}
+  #dream-desk button:active{border-style:inset}
+  @media(max-width:700px){
+    .banner-home-text-overlay:before,.banner-home-text-overlay:after{display:none}
+    #banner-overlay-container .banner-title{font-size:min(8vw,36px)!important}
+    #dream-desk details:not([open]) summary{font-size:0;gap:0}
+    #dream-desk details:not([open]) span:before{content:"✉";font-size:20px}
+    #dream-desk details:not([open]) b{display:none}
+  }
+</style>
